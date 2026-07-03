@@ -1,64 +1,38 @@
 <template>
-  <div class="login-wrapper">
-    <div
-      class="section-authentication-signin d-flex align-items-center justify-content-center my-5 my-lg-0"
-    >
-      <div class="container-fluid">
-        <div class="row row-cols-1 row-cols-lg-2 row-cols-xl-3">
-          <div class="col mx-auto">
-            <div class="mb-4 text-center"></div>
-            <div class="card">
-              <div class="card-body">
-                <div class="border p-4 rounded">
-                  <div class="text-center">
-                    <h3 class="">Đăng nhập Admin</h3>
-                  </div>
-                  <div class="form-body">
-                    <form class="row g-3">
-                      <div class="col-12">
-                        <label class="form-label">Email</label>
-                        <input
-                          v-model="user.email"
-                          type="email"
-                          class="form-control"
-                          required
-                        />
-                      </div>
-                      <div class="col-12">
-                        <label class="form-label">Mật khẩu</label>
-                        <div class="input-group">
-                          <input
-                            v-model="user.password"
-                            :type="showPassword ? 'text' : 'password'"
-                            class="form-control border-end-0"
-                            required
-                          />
-                          <span
-                            class="input-group-text bg-transparent"
-                            @click="showPassword = !showPassword"
-                          >
-                            <i
-                              class="bx"
-                              :class="showPassword ? 'bx-hide' : 'bx-show'"
-                            ></i>
-                          </span>
-                        </div>
-                      </div>
-                      <div class="col-12">
-                        <div class="d-grid">
-                          <button
-                            v-on:click="DangNhap()"
-                            type="button"
-                            class="btn btn-primary"
-                          >
-                            Đăng nhập
-                          </button>
-                        </div>
-                      </div>
-                    </form>
+  <div class="login-wrapper py-5" style="background: linear-gradient(135deg, #1e1e24 0%, #a71d2a 100%); min-height: 100vh; display: flex; align-items: center;">
+    <div class="container">
+      <div class="row justify-content-center">
+        <div class="col-md-6 col-lg-4">
+          <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+            <div class="bg-danger text-white text-center py-4 px-3">
+              <h3 class="mb-1 fw-bold">RedLife Admin</h3>
+              <p class="mb-0 text-white-50 fs-6">Đăng nhập cổng quản trị viên</p>
+            </div>
+            <div class="card-body p-4 p-md-5">
+              <form @submit.prevent="DangNhap">
+                <div class="mb-3">
+                  <label class="form-label fw-semibold text-secondary">Tên đăng nhập / Email</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light border-0"><i class="fas fa-user-shield text-danger"></i></span>
+                    <input type="text" class="form-control bg-light border-0 py-2.5" placeholder="Nhập admin username" v-model="user.username" required />
                   </div>
                 </div>
-              </div>
+                <div class="mb-4">
+                  <label class="form-label fw-semibold text-secondary">Mật khẩu</label>
+                  <div class="input-group">
+                    <span class="input-group-text bg-light border-0"><i class="fas fa-lock text-danger"></i></span>
+                    <input :type="showPassword ? 'text' : 'password'" class="form-control bg-light border-0 py-2.5 border-end-0" placeholder="Nhập mật khẩu" v-model="user.password" required />
+                    <span class="input-group-text bg-light border-0 cursor-pointer" @click="showPassword = !showPassword">
+                      <i class="fas" :class="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+                    </span>
+                  </div>
+                </div>
+                <div class="d-grid mb-2">
+                  <button type="submit" class="btn btn-danger py-2.5 fw-bold rounded-3 shadow">
+                    <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập hệ thống
+                  </button>
+                </div>
+              </form>
             </div>
           </div>
         </div>
@@ -69,13 +43,12 @@
 
 <script>
 import baseRequestAdmin from "../../../core/baseRequestAdmin.js";
-import { createToaster } from "@meforma/vue-toaster";
-const toaster = createToaster({ position: "top-right" });
 export default {
+  name: "AdminLogin",
   data() {
     return {
       user: {
-        email: "",
+        username: "",
         password: "",
       },
       showPassword: false,
@@ -87,21 +60,31 @@ export default {
         .post("admin/login", this.user)
         .then((res) => {
           if (res.data.status) {
-            toaster.success(res.data.message);
-            this.user = {};
+            this.$toast.success(res.data.message);
             localStorage.setItem("token_admin", res.data.token);
-            this.$router.push("/admin/profile");
+            this.$router.push("/admin/dashboard");
           } else {
-            toaster.error(res.data.message);
+            this.$toast.error(res.data.message);
           }
         })
         .catch((err) => {
-          const listErr = err.response.data.errors;
-          Object.values(listErr).forEach((error) => {
-            toaster.error(error[0]);
-          });
+          const msg = err.response && err.response.data && err.response.data.message 
+              ? err.response.data.message 
+              : 'Sai thông tin đăng nhập quản trị';
+          this.$toast.error(msg);
         });
     },
   },
 };
 </script>
+
+<style scoped>
+.cursor-pointer {
+  cursor: pointer;
+}
+.form-control:focus {
+  box-shadow: none;
+  background-color: #fff !important;
+  border: 1px solid #dc3545 !important;
+}
+</style>

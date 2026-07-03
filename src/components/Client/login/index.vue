@@ -1,50 +1,43 @@
 <template>
-    <div class="login-wrapper">
-        <div class="section-authentication-signin d-flex align-items-center justify-content-center my-5 my-lg-0">
-            <div class="container-fluid">
-                <div class="row row-cols-1 row-cols-lg-2 row-cols-xl-3">
-                    <div class="col mx-auto">
-                        <div class="mb-4 text-center">
+    <div class="login-wrapper py-5" style="background: linear-gradient(135deg, #fff5f5 0%, #ffe3e3 100%); min-height: calc(100vh - 120px);">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-6 col-lg-5">
+                    <div class="card border-0 shadow-lg rounded-4 overflow-hidden">
+                        <div class="bg-danger text-white text-center py-4 px-3 position-relative">
+                            <h3 class="mb-1 fw-bold">Đăng nhập</h3>
+                            <p class="mb-0 text-white-50 fs-6">Đăng nhập để đăng ký hiến máu hoặc nhận máu</p>
                         </div>
-                        <div class="card">
-                            <div class="card-body">
-                                <div class="border p-4 rounded">
-                                    <div class="text-center">
-                                        <h3 class="">Đăng nhập</h3>
-                                    </div>
-                                    <div class="form-body">
-                                        <form class="row g-3" >
-                                            <div class="col-12">
-                                                <label class="form-label">Email</label>
-                                                <input type="email" class="form-control" v-model="user.email" required />
-                                            </div>
-                                            <div class="col-12">
-                                                <label class="form-label">Mật khẩu</label>
-                                                <div class="input-group">
-                                                    <input :type="showPassword ? 'text' : 'password'" 
-                                                          class="form-control border-end-0" 
-                                                          v-model="user.password"
-                                                          required />
-                                                    <span class="input-group-text bg-transparent" 
-                                                          @click="showPassword = !showPassword">
-                                                        <i class="bx" :class="showPassword ? 'bx-hide' : 'bx-show'"></i>
-                                                    </span>
-                                                </div>
-                                            </div>
-                                            <div class="col-12">
-                                                <router-link to="/quen-mat-khau">Quên mật khẩu?</router-link>
-                                            </div>
-                                            <div class="col-12">
-                                                <div class="d-grid">
-                                                    <button type="button" class="btn btn-primary" v-on:click="DangNhap()"><i
-                                                        class="fa-solid fa-lock-open"></i>Đăng
-                                                    Nhập</button>
-                                                </div>
-                                            </div>
-                                        </form>
+                        <div class="card-body p-4 p-md-5">
+                            <form @submit.prevent="DangNhap">
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold text-secondary">Tên đăng nhập hoặc Email</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-0"><i class="fas fa-user text-danger"></i></span>
+                                        <input type="text" class="form-control bg-light border-0 py-2.5" placeholder="Nhập username hoặc email" v-model="user.username" required />
                                     </div>
                                 </div>
-                            </div>
+                                <div class="mb-4">
+                                    <label class="form-label fw-semibold text-secondary">Mật khẩu</label>
+                                    <div class="input-group">
+                                        <span class="input-group-text bg-light border-0"><i class="fas fa-lock text-danger"></i></span>
+                                        <input :type="showPassword ? 'text' : 'password'" class="form-control bg-light border-0 py-2.5 border-end-0" placeholder="Nhập mật khẩu" v-model="user.password" required />
+                                        <span class="input-group-text bg-light border-0 cursor-pointer" @click="showPassword = !showPassword">
+                                            <i class="fas" :class="showPassword ? 'fa-eye-slash' : 'fa-eye'"></i>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="d-grid mb-4">
+                                    <button type="submit" class="btn btn-danger py-2.5 fw-bold rounded-3 shadow">
+                                        <i class="fas fa-sign-in-alt me-2"></i>Đăng nhập
+                                    </button>
+                                </div>
+                                <div class="text-center">
+                                    <p class="text-muted mb-0">Chưa có tài khoản? 
+                                        <router-link to="/dang-ky" class="text-danger fw-bold text-decoration-none">Đăng ký ngay</router-link>
+                                    </p>
+                                </div>
+                            </form>
                         </div>
                     </div>
                 </div>
@@ -56,11 +49,11 @@
 <script>
 import baseRequestBenhNhan from '../../../core/baseRequestBenhNhan';
 export default {
-    name: 'AdminLogin',
+    name: 'UserLogin',
     data() {
         return {
             user: {
-                email: '',
+                username: '',
                 password: ''
             },
             showPassword: false,    
@@ -68,26 +61,35 @@ export default {
     },
     methods: {
         DangNhap() {
-            baseRequestBenhNhan.post('benh-nhan/login', this.user)
+            baseRequestBenhNhan.post('user/login', this.user)
                 .then((res) => {
                     if (res.data.status) {
-                        this.$toast.success(res.data.message)
-                        this.user = {};
+                        this.$toast.success(res.data.message);
                         localStorage.setItem('token_benh_nhan', res.data.token);
-                        localStorage.setItem('ho_ten_benh_nhan', res.data.ho_ten);
+                        localStorage.setItem('ho_ten_benh_nhan', res.data.data.name);
                         this.$router.push('/');
                     } else {
                         this.$toast.error(res.data.message);
                     }
                 })
                 .catch((err) => {
-                    const listErr = err.response.data.errors;
-                    Object.values(listErr).forEach((error) => {
-                        this.$toast.error(error[0]);
-                    });
-                })
+                    const msg = err.response && err.response.data && err.response.data.message 
+                        ? err.response.data.message 
+                        : 'Sai tài khoản hoặc mật khẩu';
+                    this.$toast.error(msg);
+                });
         }
-       
     }
 }
 </script>
+
+<style scoped>
+.cursor-pointer {
+    cursor: pointer;
+}
+.form-control:focus {
+    box-shadow: none;
+    background-color: #fff !important;
+    border: 1px solid #dc3545 !important;
+}
+</style>

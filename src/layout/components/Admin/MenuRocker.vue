@@ -5,7 +5,7 @@
                 <img src="../../../assets/images/logo-icon.png" class="logo-icon" alt="logo icon">
             </div>
             <div>
-                <h4 class="logo-text">Admin</h4>
+                <h4 class="logo-text text-danger">Blood Bank Admin</h4>
             </div>
             <div class="toggle-icon ms-auto"><i class='bx bx-arrow-to-left'></i>
             </div>
@@ -20,147 +20,44 @@
                     </router-link>
                 </li>
 
-
-                <!-- Quản lý lịch hẹn -->
-
-                <!-- Quản lý Bác sĩ -->
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                        aria-expanded="false">
-                        <div class="parent-icon"><i class="bx bx-user-pin"></i></div>
-                        <div class="menu-title">Quản lý Bác sĩ</div>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li class="nav-item">
-                            <router-link to="/admin/bac-si" class="nav-link">
-                                <div class="parent-icon"><i class="bx bx-list-ul"></i></div>
-                                <div class="menu-title">Danh sách Bác sĩ</div>
-                            </router-link>
-                        </li>
-                        <li class="nav-item">
-                            <router-link to="/admin/bac-si/lich-lam-viec" class="nav-link">
-                                <div class="parent-icon"><i class="bx bx-calendar-check"></i></div>
-                                <div class="menu-title">Lịch làm việc</div>
-                            </router-link>
-                        </li>
-                        <li class="nav-item">
-                            <router-link to="/admin/lich-hen" class="nav-link">
-                                <div class="parent-icon"><i class="bx bx-calendar"></i></div>
-                                <div class="menu-title">Lịch hẹn</div>
-                            </router-link>
-                        </li>
-                    </ul>
-                </li>
-
-                <!-- Quản lý Bệnh nhân -->
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                        aria-expanded="false">
-                        <div class="parent-icon"><i class="bx bx-user"></i></div>
-                        <div class="menu-title">Quản lý Bệnh nhân</div>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li class="nav-item">
-                            <router-link to="/admin/benh-nhan" class="nav-link">
-                                <div class="parent-icon"><i class="bx bx-list-ul"></i></div>
-                                <div class="menu-title">Danh sách Bệnh nhân</div>
-                            </router-link>
-                        </li>
-                        <li class="nav-item">
-                            <router-link to="/admin/ho-so-benh-an" class="nav-link">
-                                <div class="parent-icon"><i class="bx bx-folder"></i></div>
-                                <div class="menu-title">Hồ sơ bệnh án</div>
-                            </router-link>
-                        </li>
-                    </ul>
-                </li>
-
-                <!-- Quản lý Dịch vụ -->
-                <li class="nav-item dropdown">
-                    <router-link to="/admin/chuyen-khoa" class="nav-link">
-                        <div class="parent-icon"><i class="bx bx-user-pin"></i></div>
-                        <div class="menu-title">Quản lý Chuyên khoa</div>
-                    </router-link>
-                                    
-                    </li>
-                 <!-- Quản lý Phòng khám -->
-                 <li class="nav-item">
-                    <router-link to="/admin/phong-kham" class="nav-link">
-                        <div class="parent-icon"><i class="bx bx-plus-medical"></i></div>
-                        <div class="menu-title">Quản lý Phòng khám</div>
-                    </router-link>
-                </li>
-                <!-- Quản lý Slide -->
+                <!-- Quản lý Người dùng -->
                 <li class="nav-item">
-                    <router-link to="/admin/slide" class="nav-link">
-                        <div class="parent-icon"><i class="bx bx-slideshow"></i></div>
-                        <div class="menu-title">Quản lý Slide</div>
+                    <router-link to="/admin/users" class="nav-link">
+                        <div class="parent-icon"><i class="bx bx-user"></i></div>
+                        <div class="menu-title">Quản lý người hiến / nhận</div>
                     </router-link>
                 </li>
 
-                <!-- Phân quyền -->
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                        aria-expanded="false">
-                        <div class="parent-icon"><i class="bx bx-id-card"></i></div>
-                        <div class="menu-title">Phân quyền</div>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li class="nav-item">
-                            <router-link to="/admin/nhan-vien" class="nav-link">
-                                <div class="parent-icon"><i class="bx bx-user"></i></div>
-                                <div class="menu-title">Nhân viên</div>
-                            </router-link>
-                        </li>
-                        <li class="nav-item">
-                            <router-link to="/admin/phan-quyen" class="nav-link">
-                                <div class="parent-icon"><i class="bx bx-lock"></i></div>
-                                <div class="menu-title">Phân quyền</div>
-                            </router-link>
-                        </li>
-                    </ul>
+                <!-- Quản lý Đăng ký Hiến máu -->
+                <li class="nav-item">
+                    <router-link to="/admin/donations" class="nav-link">
+                        <div class="parent-icon"><i class="bx bx-heart"></i></div>
+                        <div class="menu-title">Quản lý hiến máu</div>
+                    </router-link>
                 </li>
 
-                <!-- Thống kê & Báo cáo -->
-                <li class="nav-item dropdown">
-                    <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
-                        aria-expanded="false">
-                        <div class="parent-icon"><i class="bx bx-bar-chart"></i></div>
-                        <div class="menu-title">Thống kê & Báo cáo</div>
-                    </a>
-                    <ul class="dropdown-menu">
-                        <li class="nav-item">
-                            <router-link to="/admin/thong-ke/lich-hen-chuyen-khoa" class="nav-link">
-                                <div class="parent-icon"><i class="bx bx-calendar"></i></div>
-                                <div class="menu-title">Lịch hẹn theo chuyên khoa</div>
-                            </router-link>
-                        </li>
-                        <li class="nav-item">
-                            <router-link to="/admin/thong-ke/lich-hen-bac-si" class="nav-link">
-                                <div class="parent-icon"><i class="bx bx-calendar"></i></div>
-                                <div class="menu-title">Lịch hẹn theo bác sĩ</div>
-                            </router-link>
-                        </li>
-                        
-                        <li class="nav-item">
-                            <router-link to="/admin/thong-ke/bac-si-theo-phong-kham" class="nav-link">
-                                <div class="parent-icon"><i class="bx bx-calendar"></i></div>
-                                <div class="menu-title">Bác sĩ theo phòng khám</div>
-                            </router-link>
-                        </li>
-                        <li class="nav-item">
-                            <router-link to="/admin/thong-ke/lich-lam-viec-theo-phong-kham" class="nav-link">
-                                <div class="parent-icon"><i class="bx bx-calendar"></i></div>
-                                <div class="menu-title">Lịch làm việc theo phòng khám</div>
-                            </router-link>
-                        </li>
-                        <li class="nav-item">
-                            <router-link to="/admin/thong-ke/benh-nhan-theo-bac-si" class="nav-link">
-                                <div class="parent-icon"><i class="bx bx-calendar"></i></div>
-                                <div class="menu-title">Bệnh nhân theo bác sĩ</div>
-                            </router-link>
-                        </li>
-                    </ul>
+                <!-- Quản lý Yêu cầu Nhận máu -->
+                <li class="nav-item">
+                    <router-link to="/admin/procurements" class="nav-link">
+                        <div class="parent-icon"><i class="bx bx-hand-holding-water"></i></div>
+                        <div class="menu-title">Quản lý yêu cầu máu</div>
+                    </router-link>
+                </li>
+
+                <!-- Quản lý Kho máu -->
+                <li class="nav-item">
+                    <router-link to="/admin/stock" class="nav-link">
+                        <div class="parent-icon"><i class="bx bx-droplet"></i></div>
+                        <div class="menu-title">Quản lý kho máu</div>
+                    </router-link>
+                </li>
+
+                <!-- Thông tin Admin -->
+                <li class="nav-item">
+                    <router-link to="/admin/profile" class="nav-link">
+                        <div class="parent-icon"><i class="bx bx-user-circle"></i></div>
+                        <div class="menu-title">Hồ sơ cá nhân</div>
+                    </router-link>
                 </li>
             </ul>
         </nav>
@@ -183,9 +80,9 @@ export default {
 }
 
 .nav-link:hover,
-.nav-link.active {
-    color: #0d6efd;
-    background: rgba(13, 110, 253, .1);
+.nav-link.router-link-active {
+    color: #dc3545;
+    background: rgba(220, 53, 69, 0.1);
 }
 
 .parent-icon {
@@ -196,15 +93,6 @@ export default {
 
 .menu-title {
     font-size: 14px;
-}
-
-.dropdown-menu {
-    border: none;
-    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
-    padding: 0.5rem 0;
-}
-
-.dropdown-menu .nav-link {
-    padding: 0.5rem 1rem;
+    font-weight: 500;
 }
 </style>
